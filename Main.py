@@ -31,7 +31,7 @@ operazioni = [
     "Visualizza risultati di una gara",
     "Visualizza classifica piloti",
     "Visualizza scuderie di un pilota",
-    "Visualizza colori delle scuderie",
+    "Visualizza vittorie di un pilota per stagione",
     "Inserisci dati (CREATE)",
     "Consulta dati (READ)",
     "Modifica dati (UPDATE)",
@@ -61,7 +61,7 @@ parametri = {
     operazioni[4]: ["Anno", "Gran Premio"],
     operazioni[5]: ["Anno"],
     operazioni[6]: ["Nome", "Cognome"],
-    operazioni[7]: ["Nome scuderia"],
+    operazioni[7]: ["Nome", "Cognome"],
     operazioni[8]: ["Collection"],
     operazioni[9]: ["Collection", "Identificativo"],
     operazioni[10]: ["Collection", "Identificativo"],
@@ -140,20 +140,21 @@ def esegui_operazione():
             values=("Lewis Hamilton", "Mercedes")
         )
 
-    elif(
-                operazione == operazioni[7]
-                and valori["Nome scuderia"].lower() == "ferrari"
-        ):
+    elif (
+        operazione == operazioni[7]
+        and valori["Nome"].lower() == "lewis"
+        and valori["Cognome"].lower() == "hamilton"
+    ):
         # Dati dimostrativi
-        piloti = ["Charles Leclerc", "Sebastian Vettel"]
-        punti = [100, 50]
+        stagioni = ["2017", "2018", "2019", "2020", "2021"]
+        vittorie = [9, 11, 11, 11, 8]
 
         # Creazione del grafico
         plt.figure(figsize=(7, 4))
-        plt.bar(piloti, punti, color="#DC0000")
-        plt.title("Ferrari - Dati dimostrativi")
-        plt.xlabel("Piloti")
-        plt.ylabel("Punti")
+        plt.bar(stagioni, vittorie)
+        plt.title("Lewis Hamilton - Vittorie per stagione (demo)")
+        plt.xlabel("Stagione")
+        plt.ylabel("Numero di vittorie")
         plt.tight_layout()
         plt.show(block=False)
 
